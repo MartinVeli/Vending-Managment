@@ -1,7 +1,7 @@
 package com.tu.vendingmanagement.controller;
 
 import com.tu.vendingmanagement.dto.MachineRequest;
-import com.tu.vendingmanagement.model.VendingMachine;
+import com.tu.vendingmanagement.dto.MachineResponse;
 import com.tu.vendingmanagement.service.MachineService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -20,22 +20,22 @@ public class MachineController {
     }
 
     @GetMapping
-    public List<VendingMachine> all() {
+    public List<MachineResponse> all() {
         return machineService.all();
     }
 
     @GetMapping("/{id}")
-    public VendingMachine get(@PathVariable Long id) {
+    public MachineResponse get(@PathVariable Long id) {
         return machineService.get(id);
     }
 
     @PostMapping
-    public VendingMachine create(@Valid @RequestBody MachineRequest request) {
+    public MachineResponse create(@Valid @RequestBody MachineRequest request) {
         return machineService.create(request);
     }
 
     @PutMapping("/{id}")
-    public VendingMachine updateMachine(
+    public MachineResponse updateMachine(
             @PathVariable Long id,
             @Valid @RequestBody MachineRequest updatedMachine
     ) {

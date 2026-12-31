@@ -11,22 +11,25 @@
 В pgAdmin Query Tool или SQL Shell изпълни:
 
 ```sql
-CREATE DATABASE vending_db;
+CREATE DATABASE vending_management;
 ```
 
 ## 2. Настройване на паролата
-Отвори `src/main/resources/application.properties` и замени `change_me` с паролата на PostgreSQL потребителя `postgres`, или задай променливите `DB_USERNAME` и `DB_PASSWORD`.
+В PowerShell задай `DB_PASSWORD` с паролата на PostgreSQL потребителя. Ако използваш друг потребител, задай и `DB_USERNAME`.
 
 ## 3. Стартиране
 От главната папка на проекта:
 
 ```powershell
+$env:DB_PASSWORD = "твоята парола за PostgreSQL"
 mvn spring-boot:run
 ```
 
 Swagger UI: http://localhost:8080/swagger-ui.html
 
-При първо стартиране seeder-ът добавя примерни категории, продукти и една вендинг машина, ако липсват.
+При първо стартиране в празна база Flyway създава таблиците, а Hibernate проверява схемата. Seeder-ът добавя примерни категории, продукти и една вендинг машина, ако липсват.
+
+С `mvn test` се изпълняват unit тестовете и интеграционният тест за конкурентни продажби.
 
 ## Основни endpoints
 - `GET /api/machines`, `POST /api/machines`
