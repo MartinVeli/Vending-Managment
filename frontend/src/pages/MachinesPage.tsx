@@ -9,7 +9,6 @@ import {
   CircleCheck,
   Wrench,
   MapPin,
-  ArrowRight,
 } from "lucide-react";
 
 import { getMachines } from "../services/machineService";

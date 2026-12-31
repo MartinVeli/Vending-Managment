@@ -2,7 +2,9 @@
 package com.tu.vendingmanagement.service;
 
 import com.tu.vendingmanagement.dto.ProductRequest;
+import com.tu.vendingmanagement.dto.ProductResponse;
 import com.tu.vendingmanagement.exception.BadRequestException;
+import com.tu.vendingmanagement.mapper.ProductMapper;
 import com.tu.vendingmanagement.model.Product;
 import com.tu.vendingmanagement.repository.ProductRepository;
 
@@ -10,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
@@ -22,6 +25,9 @@ class ProductServiceTest {
 
     @Mock
     private ProductRepository productRepository;
+
+    @Spy
+    private ProductMapper productMapper;
 
     @InjectMocks
     private ProductService productService;
@@ -40,9 +46,12 @@ class ProductServiceTest {
         when(productRepository.save(any(Product.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        Product result = productService.create(request);
+        ProductResponse result = productService.create(request);
 
-        assertEquals("Water", result.getName());
+        assertEquals("SKU-001", result.sku());
+        assertEquals("Water", result.name());
+        assertEquals(new BigDecimal("1.50"), result.price());
+        assertTrue(result.categories().isEmpty());
 
         verify(productRepository).save(any(Product.class));
     }

@@ -102,6 +102,10 @@ public class InventoryService {
             throw new BadRequestException("Quantity must be at least 1");
         }
 
+        if (item.getMachine().getStatus() != MachineStatus.ACTIVE) {
+            throw new ConflictException("Sales are only allowed for active machines");
+        }
+
         if (item.getQuantity() < quantity) {
             throw new BadRequestException(
                     "Insufficient stock; available: " + item.getQuantity()

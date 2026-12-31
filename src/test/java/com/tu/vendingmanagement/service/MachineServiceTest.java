@@ -2,8 +2,10 @@
 package com.tu.vendingmanagement.service;
 
 import com.tu.vendingmanagement.dto.MachineRequest;
+import com.tu.vendingmanagement.dto.MachineResponse;
 import com.tu.vendingmanagement.exception.BadRequestException;
 import com.tu.vendingmanagement.exception.NotFoundException;
+import com.tu.vendingmanagement.mapper.MachineMapper;
 import com.tu.vendingmanagement.model.MachineStatus;
 import com.tu.vendingmanagement.model.VendingMachine;
 import com.tu.vendingmanagement.repository.MachineRepository;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
@@ -26,6 +29,9 @@ class MachineServiceTest {
 
     @Mock
     private MachineRepository machineRepository;
+
+    @Spy
+    private MachineMapper machineMapper;
 
     @InjectMocks
     private MachineService machineService;
@@ -52,11 +58,11 @@ class MachineServiceTest {
         when(machineRepository.save(any(VendingMachine.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        VendingMachine result = machineService.create(request);
+        MachineResponse result = machineService.create(request);
 
-        assertEquals("VM-001", result.getCode());
-        assertEquals("Test Machine", result.getName());
-        assertEquals(status, result.getStatus());
+        assertEquals("VM-001", result.code());
+        assertEquals("Test Machine", result.name());
+        assertEquals(status, result.status());
 
         verify(machineRepository).save(any(VendingMachine.class));
     }

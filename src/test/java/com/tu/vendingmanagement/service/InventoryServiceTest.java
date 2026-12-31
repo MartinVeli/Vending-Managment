@@ -3,6 +3,7 @@ package com.tu.vendingmanagement.service;
 
 import com.tu.vendingmanagement.dto.RestockRequest;
 import com.tu.vendingmanagement.exception.BadRequestException;
+import com.tu.vendingmanagement.exception.ConflictException;
 import com.tu.vendingmanagement.mapper.InventoryMapper;
 import com.tu.vendingmanagement.model.*;
 import com.tu.vendingmanagement.repository.*;
@@ -10,6 +11,8 @@ import com.tu.vendingmanagement.repository.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -123,6 +126,18 @@ class InventoryServiceTest {
 
         verifyNoInteractions(stockEventRepository);
         verifyNoInteractions(restockTaskRepository);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = MachineStatus.class, names = "ACTIVE", mode = EnumSource.Mode.EXCLUDE)
+    void sellFromNonActiveMachineLeavesStockUnchanged(MachineStatus status) {
+        item.getMachine().setStatus(status);
+
+        assertThrows(ConflictException.class, () -> inventoryService.sell(1L, 1));
+
+        assertEquals(5, item.getQuantity());
+        verify(inventoryRepository, never()).save(any(InventoryItem.class));
+        verifyNoInteractions(stockEventRepository, restockTaskRepository);
     }
 
     @Test
